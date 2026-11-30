@@ -2,6 +2,7 @@ package com.example.appveterinaria.ui.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -14,12 +15,16 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -46,8 +51,11 @@ import com.example.appveterinaria.ui.theme.TealTextDark
 @Composable
 fun ResumenSistemaCard(
     totalClientes: Int,
+    totalMascotas: Int,
     totalPedidos: Int,
     ultimoCliente: String,
+    cargando: Boolean = false,
+    onGenerarResumen: (() -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
     Card(
@@ -59,7 +67,6 @@ fun ResumenSistemaCard(
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
-            // Barra superior de acento cálido
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -103,18 +110,44 @@ fun ResumenSistemaCard(
                         }
                     }
 
-                    Box(
-                        modifier = Modifier
-                            .background(EmeraldMintBg, RoundedCornerShape(50))
-                            .border(1.dp, EmeraldSoftBg, RoundedCornerShape(50))
-                            .padding(horizontal = 10.dp, vertical = 4.dp)
-                    ) {
-                        Text(
-                            text = "✓ Activo",
-                            fontSize = 10.sp,
-                            fontWeight = FontWeight.ExtraBold,
-                            color = EmeraldTextDark
-                        )
+                    if (onGenerarResumen != null) {
+                        Row(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(50))
+                                .background(EmeraldMintBg)
+                                .border(1.dp, EmeraldSoftBg, RoundedCornerShape(50))
+                                .clickable(enabled = !cargando) { onGenerarResumen() }
+                                .padding(horizontal = 10.dp, vertical = 5.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Refresh,
+                                contentDescription = "Actualizar resumen",
+                                tint = EmeraldTextDark,
+                                modifier = Modifier.size(13.dp)
+                            )
+                            Spacer(modifier = Modifier.width(4.dp))
+                            Text(
+                                text = "Actualizar",
+                                fontSize = 10.sp,
+                                fontWeight = FontWeight.ExtraBold,
+                                color = EmeraldTextDark
+                            )
+                        }
+                    } else {
+                        Box(
+                            modifier = Modifier
+                                .background(EmeraldMintBg, RoundedCornerShape(50))
+                                .border(1.dp, EmeraldSoftBg, RoundedCornerShape(50))
+                                .padding(horizontal = 10.dp, vertical = 4.dp)
+                        ) {
+                            Text(
+                                text = "✓ Activo",
+                                fontSize = 10.sp,
+                                fontWeight = FontWeight.ExtraBold,
+                                color = EmeraldTextDark
+                            )
+                        }
                     }
                 }
 
@@ -122,31 +155,60 @@ fun ResumenSistemaCard(
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Box(
                         modifier = Modifier
                             .weight(1f)
                             .background(AmberCreamBg, RoundedCornerShape(16.dp))
                             .border(1.dp, AmberBorder, RoundedCornerShape(16.dp))
-                            .padding(12.dp)
+                            .padding(10.dp)
                     ) {
                         Column {
                             Text(
                                 text = "CLIENTES",
-                                fontSize = 10.sp,
+                                fontSize = 9.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = AmberTextDark
                             )
                             Spacer(modifier = Modifier.height(2.dp))
                             Text(
                                 text = "$totalClientes",
-                                fontSize = 24.sp,
+                                fontSize = 22.sp,
                                 fontWeight = FontWeight.ExtraBold,
                                 color = StoneDark
                             )
                             Text(
-                                text = "Dueños registrados",
+                                text = "Dueños",
+                                fontSize = 10.sp,
+                                color = StoneMuted
+                            )
+                        }
+                    }
+
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .background(EmeraldMintBg, RoundedCornerShape(16.dp))
+                            .border(1.dp, EmeraldSoftBg, RoundedCornerShape(16.dp))
+                            .padding(10.dp)
+                    ) {
+                        Column {
+                            Text(
+                                text = "MASCOTAS",
+                                fontSize = 9.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = EmeraldTextDark
+                            )
+                            Spacer(modifier = Modifier.height(2.dp))
+                            Text(
+                                text = "$totalMascotas",
+                                fontSize = 22.sp,
+                                fontWeight = FontWeight.ExtraBold,
+                                color = StoneDark
+                            )
+                            Text(
+                                text = "Pacientes",
                                 fontSize = 10.sp,
                                 color = StoneMuted
                             )
@@ -158,24 +220,24 @@ fun ResumenSistemaCard(
                             .weight(1f)
                             .background(TealSoftBg, RoundedCornerShape(16.dp))
                             .border(1.dp, TealBorder, RoundedCornerShape(16.dp))
-                            .padding(12.dp)
+                            .padding(10.dp)
                     ) {
                         Column {
                             Text(
                                 text = "PEDIDOS",
-                                fontSize = 10.sp,
+                                fontSize = 9.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = TealTextDark
                             )
                             Spacer(modifier = Modifier.height(2.dp))
                             Text(
                                 text = "$totalPedidos",
-                                fontSize = 24.sp,
+                                fontSize = 22.sp,
                                 fontWeight = FontWeight.ExtraBold,
                                 color = StoneDark
                             )
                             Text(
-                                text = "Órdenes realizadas",
+                                text = "Órdenes",
                                 fontSize = 10.sp,
                                 color = StoneMuted
                             )
@@ -197,7 +259,7 @@ fun ResumenSistemaCard(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Column {
+                        Column(modifier = Modifier.weight(1f)) {
                             Text(
                                 text = "ÚLTIMO CLIENTE REGISTRADO",
                                 fontSize = 9.sp,
@@ -226,7 +288,7 @@ fun ResumenSistemaCard(
                 Spacer(modifier = Modifier.height(10.dp))
 
                 Text(
-                    text = "Resumen: $totalClientes clientes registrados, $totalPedidos pedidos realizados. Último cliente registrado: $ultimoCliente.",
+                    text = "Resumen: $totalClientes clientes, $totalMascotas mascotas y $totalPedidos pedidos registrados.",
                     fontSize = 11.sp,
                     color = StoneMuted,
                     fontWeight = FontWeight.Medium,

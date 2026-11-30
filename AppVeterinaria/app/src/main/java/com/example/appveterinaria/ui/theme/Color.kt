@@ -35,3 +35,8 @@ val AmberCreamBg = Color(0xFFFFFBEB)
 val AmberSoftBg = Color(0xFFFEF3C7)
 val AmberBorder = Color(0xFFFDE68A)
 val AmberTextDark = Color(0xFF78350F)
+
+val ErrorRed = Color(0xFFDC2626)
+val ErrorSoftBg = Color(0xFFFEF2F2)
+val ErrorBorder = Color(0xFFFECACA)
+val ErrorTextDark = Color(0xFF991B1B)

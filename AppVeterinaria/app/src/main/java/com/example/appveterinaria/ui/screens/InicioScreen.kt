@@ -1,5 +1,11 @@
 package com.example.appveterinaria.ui.screens
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -16,16 +22,16 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -40,8 +46,8 @@ import androidx.compose.ui.unit.sp
 import com.example.appveterinaria.data.model.Cliente
 import com.example.appveterinaria.data.model.Consulta
 import com.example.appveterinaria.data.model.Mascota
-import com.example.appveterinaria.data.model.Pedido
-import com.example.appveterinaria.ui.theme.AppVeterinariaTheme
+import com.example.appveterinaria.ui.components.AvisoEstadoAnimado
+import com.example.appveterinaria.ui.components.IndicadorProgresoCard
 import com.example.appveterinaria.ui.theme.AmberBorder
 import com.example.appveterinaria.ui.theme.AmberBrand
 import com.example.appveterinaria.ui.theme.AmberCreamBg
@@ -49,6 +55,7 @@ import com.example.appveterinaria.ui.theme.AmberDeep
 import com.example.appveterinaria.ui.theme.AmberGold
 import com.example.appveterinaria.ui.theme.AmberSoftBg
 import com.example.appveterinaria.ui.theme.AmberTextDark
+import com.example.appveterinaria.ui.theme.AppVeterinariaTheme
 import com.example.appveterinaria.ui.theme.BorderWarm
 import com.example.appveterinaria.ui.theme.CanvasCream
 import com.example.appveterinaria.ui.theme.EmeraldBrand
@@ -73,293 +80,288 @@ import com.example.appveterinaria.util.clp
 @Composable
 fun InicioScreen(
     totalClientes: Int,
+    totalMascotas: Int,
     totalPedidos: Int,
     ultimoCliente: String,
+    clientes: List<Cliente>,
     mascotas: List<Mascota>,
     consultas: List<Consulta>,
-    pedidos: List<Pedido>,
     cargando: Boolean,
-    onIrARegistro: () -> Unit,
-    onIrACatalogo: () -> Unit,
-    onRecargar: () -> Unit,
+    mensajeCarga: String,
+    mensajeEstado: String,
+    esErrorMensaje: Boolean,
+    onLimpiarMensaje: () -> Unit,
+    onIrAClientes: () -> Unit,
+    onIrAProductos: () -> Unit,
+    onIrAPedidos: () -> Unit,
+    onGenerarResumen: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    var seccionActiva by rememberSaveable { mutableStateOf("mascotas") }
+    var seccionActiva by rememberSaveable { mutableStateOf("clientes") }
 
-    LazyColumn(
-        modifier = modifier
-            .fillMaxSize()
-            .background(CanvasCream),
-        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 96.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
+    // Animación Fade In suave al iniciar la pantalla principal con AnimatedVisibility
+    var pantallaVisible by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        pantallaVisible = true
+    }
+
+    AnimatedVisibility(
+        visible = pantallaVisible,
+        enter = fadeIn(animationSpec = tween(durationMillis = 600)) +
+            slideInVertically(animationSpec = tween(durationMillis = 450)) { it / 16 },
+        exit = fadeOut(animationSpec = tween(durationMillis = 300)),
+        modifier = modifier.fillMaxSize()
     ) {
-        // Header superior estilo Clínica Veterinaria
-        item {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(vertical = 4.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
+        LazyColumn(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(CanvasCream),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 24.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+            item {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = "Panel Principal",
+                            fontSize = 24.sp,
+                            fontWeight = FontWeight.ExtraBold,
+                            color = StoneDark
+                        )
+                        Text(
+                            text = "Gestión de dueños, mascotas, consultas y pedidos",
+                            fontSize = 12.sp,
+                            color = StoneMuted,
+                            fontWeight = FontWeight.Medium
+                        )
+                    }
+                    Spacer(modifier = Modifier.width(8.dp))
                     Box(
                         modifier = Modifier
-                            .size(42.dp)
-                            .background(EmeraldBrand, RoundedCornerShape(14.dp)),
-                        contentAlignment = Alignment.Center
+                            .background(
+                                Brush.horizontalGradient(listOf(AmberSoftBg, AmberBorder)),
+                                RoundedCornerShape(50)
+                            )
+                            .border(1.dp, AmberGold, RoundedCornerShape(50))
+                            .padding(horizontal = 12.dp, vertical = 6.dp)
                     ) {
-                        Text(text = "🐾", fontSize = 20.sp)
-                    }
-                    Spacer(modifier = Modifier.width(10.dp))
-                    Column {
                         Text(
-                            text = "CLÍNICA",
+                            text = "● ${consultas.size} citas",
                             fontSize = 11.sp,
                             fontWeight = FontWeight.ExtraBold,
-                            color = EmeraldTextDark,
-                            letterSpacing = 0.8.sp
-                        )
-                        Text(
-                            text = "VETERINARIA",
-                            fontSize = 13.sp,
-                            fontWeight = FontWeight.ExtraBold,
-                            color = EmeraldTextDark,
-                            letterSpacing = 0.8.sp
+                            color = AmberTextDark
                         )
                     }
                 }
+            }
 
-                Box(
+            // Notificación dinámica de progreso con AnimatedVisibility
+            item {
+                IndicadorProgresoCard(
+                    cargando = cargando,
+                    mensajeCarga = mensajeCarga
+                )
+            }
+
+            // Aviso animado de confirmación o error
+            item {
+                AvisoEstadoAnimado(
+                    mensaje = mensajeEstado,
+                    esError = esErrorMensaje,
+                    onCerrar = onLimpiarMensaje
+                )
+            }
+
+            // Tarjeta de resumen en tiempo real
+            item {
+                ResumenSistemaCard(
+                    totalClientes = totalClientes,
+                    totalMascotas = totalMascotas,
+                    totalPedidos = totalPedidos,
+                    ultimoCliente = ultimoCliente,
+                    cargando = cargando,
+                    onGenerarResumen = onGenerarResumen
+                )
+            }
+
+            // Pestañas segmentadas para explorar el listado dinámico
+            item {
+                Row(
                     modifier = Modifier
-                        .size(40.dp)
-                        .background(SurfaceWhite, CircleShape)
-                        .border(1.dp, BorderWarm, CircleShape)
-                        .clickable { onRecargar() },
-                    contentAlignment = Alignment.Center
+                        .fillMaxWidth()
+                        .background(SurfaceTabTrack, RoundedCornerShape(16.dp))
+                        .border(1.dp, BorderWarm, RoundedCornerShape(16.dp))
+                        .padding(5.dp),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
-                    Text(text = "⟳", fontSize = 18.sp, fontWeight = FontWeight.Bold, color = StoneDark)
-                }
-            }
-        }
-
-        // Título de sección y badge de activas
-        item {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Column {
-                    Text(
-                        text = "Mis Citas y Resumen",
-                        fontSize = 24.sp,
-                        fontWeight = FontWeight.ExtraBold,
-                        color = StoneDark
+                    FiltroTab(
+                        texto = "Clientes (${clientes.size})",
+                        activo = seccionActiva == "clientes",
+                        onClick = { seccionActiva = "clientes" },
+                        modifier = Modifier.weight(1f)
                     )
-                    Text(
-                        text = "Gestión de dueños, mascotas y consultas",
-                        fontSize = 12.sp,
-                        color = StoneMuted,
-                        fontWeight = FontWeight.Medium
+                    FiltroTab(
+                        texto = "Mascotas (${mascotas.size})",
+                        activo = seccionActiva == "mascotas",
+                        onClick = { seccionActiva = "mascotas" },
+                        modifier = Modifier.weight(1f)
                     )
-                }
-                Box(
-                    modifier = Modifier
-                        .background(
-                            Brush.horizontalGradient(listOf(AmberSoftBg, AmberBorder)),
-                            RoundedCornerShape(50)
-                        )
-                        .border(1.dp, AmberGold, RoundedCornerShape(50))
-                        .padding(horizontal = 12.dp, vertical = 6.dp)
-                ) {
-                    Text(
-                        text = "● ${consultas.size} activas",
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.ExtraBold,
-                        color = AmberTextDark
+                    FiltroTab(
+                        texto = "Consultas (${consultas.size})",
+                        activo = seccionActiva == "consultas",
+                        onClick = { seccionActiva = "consultas" },
+                        modifier = Modifier.weight(1f)
                     )
                 }
             }
-        }
 
-        // Tarjeta de resumen dinámico del sistema
-        item {
-            ResumenSistemaCard(
-                totalClientes = totalClientes,
-                totalPedidos = totalPedidos,
-                ultimoCliente = ultimoCliente
-            )
-        }
-
-        // Barra de pestañas segmentadas (estilo pill oscuro activo)
-        item {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(SurfaceTabTrack, RoundedCornerShape(16.dp))
-                    .border(1.dp, BorderWarm, RoundedCornerShape(16.dp))
-                    .padding(5.dp),
-                horizontalArrangement = Arrangement.spacedBy(4.dp)
-            ) {
-                FiltroTab(
-                    texto = "Mascotas (${mascotas.size})",
-                    activo = seccionActiva == "mascotas",
-                    onClick = { seccionActiva = "mascotas" },
-                    modifier = Modifier.weight(1f)
-                )
-                FiltroTab(
-                    texto = "Consultas (${consultas.size})",
-                    activo = seccionActiva == "consultas",
-                    onClick = { seccionActiva = "consultas" },
-                    modifier = Modifier.weight(1f)
-                )
-                FiltroTab(
-                    texto = "Pedidos (${pedidos.size})",
-                    activo = seccionActiva == "pedidos",
-                    onClick = { seccionActiva = "pedidos" },
-                    modifier = Modifier.weight(1f)
-                )
+            // Transición Fade In/Out (Crossfade) al cambiar de pestaña
+            item {
+                Crossfade(
+                    targetState = seccionActiva,
+                    animationSpec = tween(durationMillis = 300),
+                    label = "crossfadeSeccionInicio"
+                ) { tab ->
+                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        when (tab) {
+                            "clientes" -> {
+                                clientes.forEach { cliente ->
+                                    val mascotasDelDueno = mascotas.filter { it.dueno.id == cliente.id }
+                                    ClienteResumenCard(
+                                        cliente = cliente,
+                                        mascotasDelDueno = mascotasDelDueno
+                                    )
+                                }
+                            }
+                            "mascotas" -> {
+                                mascotas.forEach { mascota ->
+                                    MascotaItemCard(mascota = mascota)
+                                }
+                            }
+                            "consultas" -> {
+                                consultas.forEach { consulta ->
+                                    ConsultaItemCard(consulta = consulta)
+                                }
+                            }
+                        }
+                    }
+                }
             }
-        }
 
-        // Indicador de carga asíncrona
-        if (cargando) {
+            // Recomendaciones clínicas
             item {
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .border(1.dp, BorderWarm, RoundedCornerShape(20.dp)),
-                    shape = RoundedCornerShape(20.dp),
-                    colors = CardDefaults.cardColors(containerColor = SurfaceWhite)
+                        .border(1.dp, AmberBorder, RoundedCornerShape(18.dp)),
+                    shape = RoundedCornerShape(18.dp),
+                    colors = CardDefaults.cardColors(containerColor = AmberSoftBg)
                 ) {
                     Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(18.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.Center
+                        modifier = Modifier.padding(14.dp),
+                        verticalAlignment = Alignment.Top
                     ) {
-                        CircularProgressIndicator(
-                            color = EmeraldBrand,
-                            modifier = Modifier.size(24.dp),
-                            strokeWidth = 3.dp
-                        )
+                        Box(
+                            modifier = Modifier
+                                .size(30.dp)
+                                .background(SurfaceWhite, CircleShape)
+                                .border(1.dp, AmberGold, CircleShape),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = "!",
+                                fontSize = 15.sp,
+                                fontWeight = FontWeight.ExtraBold,
+                                color = AmberDeep
+                            )
+                        }
                         Spacer(modifier = Modifier.width(12.dp))
-                        Text(
-                            text = "Sincronizando fichas veterinarias...",
-                            fontSize = 13.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = StoneDark
-                        )
+                        Column {
+                            Text(
+                                text = "Recomendaciones para tu visita:",
+                                fontSize = 13.sp,
+                                fontWeight = FontWeight.ExtraBold,
+                                color = StoneDark
+                            )
+                            Spacer(modifier = Modifier.height(2.dp))
+                            Text(
+                                text = "Recuerda traer la cartilla de vacunación y llevar a tus mascotas con correa o en transportín seguro.",
+                                fontSize = 11.sp,
+                                color = AmberTextDark,
+                                lineHeight = 16.sp
+                            )
+                        }
                     }
                 }
             }
-        }
 
-        // Listado dinámico según pestaña seleccionada
-        when (seccionActiva) {
-            "mascotas" -> {
-                items(mascotas, key = { it.id }) { mascota ->
-                    MascotaItemCard(mascota = mascota)
-                }
-            }
-            "consultas" -> {
-                items(consultas, key = { it.id }) { consulta ->
-                    ConsultaItemCard(consulta = consulta)
-                }
-            }
-            "pedidos" -> {
-                items(pedidos, key = { it.id }) { pedido ->
-                    PedidoItemCard(pedido = pedido)
-                }
-            }
-        }
+            // Accesos rápidos con degradados de marca
+            item {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .weight(1f)
+                                .clip(RoundedCornerShape(16.dp))
+                                .background(
+                                    Brush.horizontalGradient(listOf(EmeraldDark, EmeraldBrand, TealBrand))
+                                )
+                                .clickable { onIrAClientes() }
+                                .padding(vertical = 14.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = "+ Cliente / Mascota",
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.ExtraBold,
+                                color = Color.White
+                            )
+                        }
 
-        // Tarjeta de recomendaciones (estilo ámbar cálido del diseño)
-        item {
-            Card(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .border(1.dp, AmberBorder, RoundedCornerShape(18.dp)),
-                shape = RoundedCornerShape(18.dp),
-                colors = CardDefaults.cardColors(containerColor = AmberSoftBg)
-            ) {
-                Row(
-                    modifier = Modifier.padding(14.dp),
-                    verticalAlignment = Alignment.Top
-                ) {
+                        Box(
+                            modifier = Modifier
+                                .weight(1f)
+                                .clip(RoundedCornerShape(16.dp))
+                                .background(
+                                    Brush.horizontalGradient(listOf(AmberBrand, AmberDeep))
+                                )
+                                .clickable { onIrAProductos() }
+                                .padding(vertical = 14.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = "+ Nuevo Pedido",
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.ExtraBold,
+                                color = Color.White
+                            )
+                        }
+                    }
+
                     Box(
                         modifier = Modifier
-                            .size(30.dp)
-                            .background(SurfaceWhite, CircleShape)
-                            .border(1.dp, AmberGold, CircleShape),
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(16.dp))
+                            .background(TealSoftBg)
+                            .border(1.dp, TealBorder, RoundedCornerShape(16.dp))
+                            .clickable { onIrAPedidos() }
+                            .padding(vertical = 12.dp),
                         contentAlignment = Alignment.Center
                     ) {
-                        Text(text = "!", fontSize = 15.sp, fontWeight = FontWeight.ExtraBold, color = AmberDeep)
-                    }
-                    Spacer(modifier = Modifier.width(12.dp))
-                    Column {
                         Text(
-                            text = "Recomendaciones para tu visita:",
-                            fontSize = 13.sp,
+                            text = "Ver seguimiento de pedidos ($totalPedidos) →",
+                            fontSize = 12.sp,
                             fontWeight = FontWeight.ExtraBold,
-                            color = StoneDark
-                        )
-                        Spacer(modifier = Modifier.height(2.dp))
-                        Text(
-                            text = "Recuerda traer la cartilla de vacunación y llevar a tus mascotas con correa o en transportín seguro.",
-                            fontSize = 11.sp,
-                            color = AmberTextDark,
-                            lineHeight = 16.sp
+                            color = TealTextDark
                         )
                     }
-                }
-            }
-        }
-
-        // Botones CTA principales con degradado esmeralda
-        item {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                Box(
-                    modifier = Modifier
-                        .weight(1f)
-                        .clip(RoundedCornerShape(16.dp))
-                        .background(
-                            Brush.horizontalGradient(listOf(EmeraldDark, EmeraldBrand, TealBrand))
-                        )
-                        .clickable { onIrARegistro() }
-                        .padding(vertical = 14.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        text = "+ Nuevo Cliente",
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.ExtraBold,
-                        color = Color.White
-                    )
-                }
-
-                Box(
-                    modifier = Modifier
-                        .weight(1f)
-                        .clip(RoundedCornerShape(16.dp))
-                        .background(
-                            Brush.horizontalGradient(listOf(AmberBrand, AmberDeep))
-                        )
-                        .clickable { onIrACatalogo() }
-                        .padding(vertical = 14.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        text = "+ Nueva Cita / Pedido",
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.ExtraBold,
-                        color = Color.White
-                    )
                 }
             }
         }
@@ -387,6 +389,95 @@ private fun FiltroTab(
             fontWeight = if (activo) FontWeight.ExtraBold else FontWeight.SemiBold,
             color = if (activo) SurfaceWhite else StoneMuted
         )
+    }
+}
+
+@Composable
+private fun ClienteResumenCard(
+    cliente: Cliente,
+    mascotasDelDueno: List<Mascota>
+) {
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .border(1.dp, EmeraldSoftBg, RoundedCornerShape(22.dp)),
+        shape = RoundedCornerShape(22.dp),
+        colors = CardDefaults.cardColors(containerColor = SurfaceWhite),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+    ) {
+        Column(modifier = Modifier.fillMaxWidth()) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(5.dp)
+                    .background(Brush.horizontalGradient(listOf(EmeraldDark, EmeraldBrand, TealBrand)))
+            )
+            Column(modifier = Modifier.padding(16.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = cliente.nombre,
+                            fontSize = 17.sp,
+                            fontWeight = FontWeight.ExtraBold,
+                            color = StoneDark
+                        )
+                        Text(
+                            text = cliente.correo,
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Medium,
+                            color = EmeraldTextDark
+                        )
+                    }
+                    Box(
+                        modifier = Modifier
+                            .background(EmeraldMintBg, RoundedCornerShape(50))
+                            .border(1.dp, EmeraldSoftBg, RoundedCornerShape(50))
+                            .padding(horizontal = 10.dp, vertical = 4.dp)
+                    ) {
+                        Text(
+                            text = "🐾 ${mascotasDelDueno.size} mascota${if (mascotasDelDueno.size == 1) "" else "s"}",
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.ExtraBold,
+                            color = EmeraldTextDark
+                        )
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(10.dp))
+
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(SurfaceWarmLow, RoundedCornerShape(12.dp))
+                        .border(1.dp, BorderWarm, RoundedCornerShape(12.dp))
+                        .padding(horizontal = 12.dp, vertical = 8.dp)
+                ) {
+                    val nombresMascotas = if (mascotasDelDueno.isEmpty()) {
+                        "Sin mascotas asociadas"
+                    } else {
+                        mascotasDelDueno.joinToString(", ") { "${it.nombre} (${it.especie})" }
+                    }
+                    Column {
+                        Text(
+                            text = "📍 ${cliente.direccion}  •  📞 ${cliente.telefono}",
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = StoneDark
+                        )
+                        Spacer(modifier = Modifier.height(2.dp))
+                        Text(
+                            text = "Mascotas: $nombresMascotas",
+                            fontSize = 11.sp,
+                            color = StoneMuted
+                        )
+                    }
+                }
+            }
+        }
     }
 }
 
@@ -589,68 +680,6 @@ private fun ConsultaItemCard(consulta: Consulta) {
     }
 }
 
-@Composable
-private fun PedidoItemCard(pedido: Pedido) {
-    Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .border(1.dp, TealBorder, RoundedCornerShape(24.dp)),
-        shape = RoundedCornerShape(24.dp),
-        colors = CardDefaults.cardColors(containerColor = SurfaceWhite),
-        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
-    ) {
-        Column(modifier = Modifier.fillMaxWidth()) {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(5.dp)
-                    .background(Brush.horizontalGradient(listOf(TealBrand, TealCyan, TealLight)))
-            )
-
-            Column(modifier = Modifier.padding(16.dp)) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = "Pedido #${pedido.id.take(6).uppercase()}",
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.ExtraBold,
-                        color = StoneDark
-                    )
-                    Box(
-                        modifier = Modifier
-                            .background(TealBrand, RoundedCornerShape(10.dp))
-                            .padding(horizontal = 10.dp, vertical = 4.dp)
-                    ) {
-                        Text(
-                            text = pedido.total.clp(),
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.ExtraBold,
-                            color = Color.White
-                        )
-                    }
-                }
-                Spacer(modifier = Modifier.height(6.dp))
-                Text(
-                    text = "Cliente: ${pedido.cliente.nombre}" +
-                            (pedido.mascota?.let { " · Mascota: ${it.nombre}" } ?: ""),
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = EmeraldTextDark
-                )
-                Spacer(modifier = Modifier.height(4.dp))
-                Text(
-                    text = "Ítems (${pedido.productos.size}): ${pedido.productos.joinToString { it.nombre }}",
-                    fontSize = 12.sp,
-                    color = StoneMuted
-                )
-            }
-        }
-    }
-}
-
 @Preview(showBackground = true)
 @Composable
 fun InicioPreview() {
@@ -670,15 +699,21 @@ fun InicioPreview() {
     AppVeterinariaTheme {
         InicioScreen(
             totalClientes = 2,
+            totalMascotas = 2,
             totalPedidos = 2,
             ultimoCliente = "Matías Rojas",
+            clientes = listOf(clienteDemo),
             mascotas = listOf(mascotaDemo),
             consultas = emptyList(),
-            pedidos = emptyList(),
             cargando = false,
-            onIrARegistro = {},
-            onIrACatalogo = {},
-            onRecargar = {}
+            mensajeCarga = "",
+            mensajeEstado = "",
+            esErrorMensaje = false,
+            onLimpiarMensaje = {},
+            onIrAClientes = {},
+            onIrAProductos = {},
+            onIrAPedidos = {},
+            onGenerarResumen = {}
         )
     }
 }
