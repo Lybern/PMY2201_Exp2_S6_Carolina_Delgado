@@ -137,13 +137,13 @@ class VeterinariaRepository {
         pedidos = pedidosMemoria.toList()
     )
 
-    suspend fun cargarDatosIniciales(delayMs: Long = 1200L): DatosInicialesVeterinaria =
+    suspend fun cargarDatosIniciales(delayMs: Long = 2000L): DatosInicialesVeterinaria =
         withContext(Dispatchers.IO) {
             if (delayMs > 0) delay(delayMs)
             obtenerSnapshot()
         }
 
-    suspend fun generarResumenAsync(delayMs: Long = 1000L): ResumenVeterinaria =
+    suspend fun generarResumenAsync(delayMs: Long = 2500L): ResumenVeterinaria =
         withContext(Dispatchers.IO) {
             if (delayMs > 0) delay(delayMs)
             ResumenVeterinaria(
@@ -166,7 +166,7 @@ class VeterinariaRepository {
         especie: String,
         raza: String,
         edad: Int,
-        delayMs: Long = 800L
+        delayMs: Long = 1500L
     ): Pair<Cliente, Mascota> = withContext(Dispatchers.IO) {
         if (delayMs > 0) delay(delayMs)
 
@@ -204,7 +204,7 @@ class VeterinariaRepository {
         especie: String,
         raza: String,
         edad: Int,
-        delayMs: Long = 700L
+        delayMs: Long = 1500L
     ): Mascota = withContext(Dispatchers.IO) {
         if (delayMs > 0) delay(delayMs)
 
@@ -226,7 +226,7 @@ class VeterinariaRepository {
         clienteId: String,
         mascotaId: String?,
         productos: List<Producto>,
-        delayMs: Long = 900L
+        delayMs: Long = 1600L
     ): Pair<Pedido, Consulta?> = withContext(Dispatchers.IO) {
         if (delayMs > 0) delay(delayMs)
 
@@ -266,7 +266,7 @@ class VeterinariaRepository {
 
     suspend fun avanzarEstadoPedidoAsync(
         pedidoId: String,
-        delayMs: Long = 500L
+        delayMs: Long = 1200L
     ): Pedido = withContext(Dispatchers.IO) {
         if (delayMs > 0) delay(delayMs)
 

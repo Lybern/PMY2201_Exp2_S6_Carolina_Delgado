@@ -494,12 +494,6 @@ fun RegistroScreen(
                 }
             }
 
-            // Indicador de progreso animado
-            IndicadorProgresoCard(
-                cargando = cargando,
-                mensajeCarga = mensajeCarga
-            )
-
             // Aviso animado con acción rápida a Productos
             AvisoEstadoAnimado(
                 mensaje = mensajeEstado,

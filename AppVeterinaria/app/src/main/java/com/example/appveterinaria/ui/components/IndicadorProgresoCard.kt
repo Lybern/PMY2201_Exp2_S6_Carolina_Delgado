@@ -22,6 +22,10 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -44,6 +48,11 @@ fun IndicadorProgresoCard(
     mensajeCarga: String,
     modifier: Modifier = Modifier
 ) {
+    var ultimoMensaje by remember { mutableStateOf("Cargando datos...") }
+    if (mensajeCarga.isNotBlank()) {
+        ultimoMensaje = mensajeCarga
+    }
+
     AnimatedVisibility(
         visible = cargando,
         enter = fadeIn(animationSpec = tween(250)) + expandVertically(),
@@ -75,7 +84,7 @@ fun IndicadorProgresoCard(
                     Spacer(modifier = Modifier.width(14.dp))
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = mensajeCarga.ifBlank { "Cargando datos..." },
+                            text = ultimoMensaje,
                             fontSize = 13.sp,
                             fontWeight = FontWeight.ExtraBold,
                             color = EmeraldTextDark

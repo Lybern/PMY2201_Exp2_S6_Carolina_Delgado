@@ -159,14 +159,6 @@ fun InicioScreen(
                 }
             }
 
-            // Notificación dinámica de progreso con AnimatedVisibility
-            item {
-                IndicadorProgresoCard(
-                    cargando = cargando,
-                    mensajeCarga = mensajeCarga
-                )
-            }
-
             // Aviso animado de confirmación o error
             item {
                 AvisoEstadoAnimado(

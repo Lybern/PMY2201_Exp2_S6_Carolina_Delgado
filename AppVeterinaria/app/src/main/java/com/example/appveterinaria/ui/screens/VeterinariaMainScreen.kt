@@ -3,7 +3,9 @@ package com.example.appveterinaria.ui.screens
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.List
@@ -23,6 +25,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
@@ -30,6 +33,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.appveterinaria.ui.components.BarraSuperiorConMenu
+import com.example.appveterinaria.ui.components.IndicadorProgresoCard
 import com.example.appveterinaria.ui.navigation.Rutas
 import com.example.appveterinaria.ui.theme.CanvasCream
 import com.example.appveterinaria.ui.theme.EmeraldBrand
@@ -138,18 +142,30 @@ fun VeterinariaMainScreen(
             }
         }
     ) { innerPadding ->
-        // NavHost con transiciones suaves Fade In / Fade Out entre pantallas
-        NavHost(
-            navController = navController,
-            startDestination = Rutas.INICIO,
+        Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(innerPadding),
-            enterTransition = { fadeIn(animationSpec = tween(durationMillis = 350)) },
-            exitTransition = { fadeOut(animationSpec = tween(durationMillis = 300)) },
-            popEnterTransition = { fadeIn(animationSpec = tween(durationMillis = 350)) },
-            popExitTransition = { fadeOut(animationSpec = tween(durationMillis = 300)) }
+                .padding(innerPadding)
         ) {
+            // Notificación global de progreso: siempre visible arriba en cualquier pantalla y posición de scroll
+            IndicadorProgresoCard(
+                cargando = cargando,
+                mensajeCarga = mensajeCarga,
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+            )
+
+            // NavHost con transiciones suaves Fade In / Fade Out entre pantallas
+            NavHost(
+                navController = navController,
+                startDestination = Rutas.INICIO,
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth(),
+                enterTransition = { fadeIn(animationSpec = tween(durationMillis = 350)) },
+                exitTransition = { fadeOut(animationSpec = tween(durationMillis = 300)) },
+                popEnterTransition = { fadeIn(animationSpec = tween(durationMillis = 350)) },
+                popExitTransition = { fadeOut(animationSpec = tween(durationMillis = 300)) }
+            ) {
             composable(Rutas.INICIO) {
                 InicioScreen(
                     totalClientes = totalClientes,
@@ -256,6 +272,7 @@ fun VeterinariaMainScreen(
                     onLimpiarMensaje = { vm.limpiarMensaje() }
                 )
             }
+        }
         }
     }
 }

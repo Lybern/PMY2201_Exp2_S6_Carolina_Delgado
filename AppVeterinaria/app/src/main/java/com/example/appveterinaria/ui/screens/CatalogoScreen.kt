@@ -398,13 +398,6 @@ fun CatalogoScreen(
             }
 
             item {
-                IndicadorProgresoCard(
-                    cargando = cargando,
-                    mensajeCarga = mensajeCarga
-                )
-            }
-
-            item {
                 AvisoEstadoAnimado(
                     mensaje = mensajeEstado,
                     esError = esErrorMensaje,
