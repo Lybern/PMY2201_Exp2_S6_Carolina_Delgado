@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.Home
@@ -17,8 +18,13 @@ import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Snackbar
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.remember
@@ -39,6 +45,8 @@ import com.example.appveterinaria.ui.theme.CanvasCream
 import com.example.appveterinaria.ui.theme.EmeraldBrand
 import com.example.appveterinaria.ui.theme.EmeraldMintBg
 import com.example.appveterinaria.ui.theme.EmeraldTextDark
+import com.example.appveterinaria.ui.theme.ErrorRed
+import com.example.appveterinaria.ui.theme.StoneDark
 import com.example.appveterinaria.ui.theme.StoneMuted
 import com.example.appveterinaria.ui.theme.SurfaceWhite
 import com.example.appveterinaria.ui.viewmodel.VeterinariaViewModel
@@ -99,9 +107,31 @@ fun VeterinariaMainScreen(
         }
     }
 
+    val snackbarHostState = remember { SnackbarHostState() }
+
+    // Muestra un Snackbar flotante cada vez que cambia mensajeEstado (apuntes de clase S6)
+    LaunchedEffect(mensajeEstado) {
+        if (mensajeEstado.isNotBlank()) {
+            snackbarHostState.showSnackbar(
+                message = mensajeEstado,
+                duration = SnackbarDuration.Short
+            )
+        }
+    }
+
     Scaffold(
         modifier = modifier.fillMaxSize(),
         containerColor = CanvasCream,
+        snackbarHost = {
+            SnackbarHost(hostState = snackbarHostState) { data ->
+                Snackbar(
+                    snackbarData = data,
+                    containerColor = if (esErrorMensaje) ErrorRed else StoneDark,
+                    contentColor = SurfaceWhite,
+                    shape = RoundedCornerShape(14.dp)
+                )
+            }
+        },
         topBar = {
             BarraSuperiorConMenu(
                 rutaActual = rutaActual,

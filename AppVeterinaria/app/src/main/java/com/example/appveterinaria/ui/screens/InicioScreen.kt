@@ -46,8 +46,8 @@ import androidx.compose.ui.unit.sp
 import com.example.appveterinaria.data.model.Cliente
 import com.example.appveterinaria.data.model.Consulta
 import com.example.appveterinaria.data.model.Mascota
+import com.example.appveterinaria.ui.components.AnimacionVeterinariaLottie
 import com.example.appveterinaria.ui.components.AvisoEstadoAnimado
-import com.example.appveterinaria.ui.components.IndicadorProgresoCard
 import com.example.appveterinaria.ui.theme.AmberBorder
 import com.example.appveterinaria.ui.theme.AmberBrand
 import com.example.appveterinaria.ui.theme.AmberCreamBg
@@ -125,15 +125,19 @@ fun InicioScreen(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
+                    AnimacionVeterinariaLottie(
+                        modifier = Modifier.size(64.dp)
+                    )
+                    Spacer(modifier = Modifier.width(12.dp))
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
                             text = "Panel Principal",
-                            fontSize = 24.sp,
+                            fontSize = 22.sp,
                             fontWeight = FontWeight.ExtraBold,
                             color = StoneDark
                         )
                         Text(
-                            text = "Gestión de dueños, mascotas, consultas y pedidos",
+                            text = "Dueños, mascotas, consultas y pedidos",
                             fontSize = 12.sp,
                             color = StoneMuted,
                             fontWeight = FontWeight.Medium
@@ -147,7 +151,7 @@ fun InicioScreen(
                                 RoundedCornerShape(50)
                             )
                             .border(1.dp, AmberGold, RoundedCornerShape(50))
-                            .padding(horizontal = 12.dp, vertical = 6.dp)
+                            .padding(horizontal = 10.dp, vertical = 6.dp)
                     ) {
                         Text(
                             text = "● ${consultas.size} citas",
