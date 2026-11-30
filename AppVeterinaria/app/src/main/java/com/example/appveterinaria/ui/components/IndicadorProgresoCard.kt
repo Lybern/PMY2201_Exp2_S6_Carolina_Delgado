@@ -90,7 +90,7 @@ fun IndicadorProgresoCard(
                             color = EmeraldTextDark
                         )
                         Text(
-                            text = "Por favor espera mientras se sincroniza la información.",
+                            text = "Espera un momento por favor. Agradecemos su paciencia.",
                             fontSize = 11.sp,
                             color = StoneMuted
                         )
