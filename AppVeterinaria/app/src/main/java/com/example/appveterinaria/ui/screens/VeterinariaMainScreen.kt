@@ -206,7 +206,6 @@ fun VeterinariaMainScreen(
                     mascotas = mascotas,
                     consultas = consultas,
                     cargando = cargando,
-                    mensajeCarga = mensajeCarga,
                     mensajeEstado = mensajeEstado,
                     esErrorMensaje = esErrorMensaje,
                     onLimpiarMensaje = { vm.limpiarMensaje() },
@@ -226,7 +225,6 @@ fun VeterinariaMainScreen(
                     clientes = clientes,
                     mascotas = mascotas,
                     cargando = cargando,
-                    mensajeCarga = mensajeCarga,
                     mensajeEstado = mensajeEstado,
                     esErrorMensaje = esErrorMensaje,
                     onRegistrarNuevo = { nombreDueno, correo, telefono, direccion, contrasenia, nombreMascota, especie, raza, edad, onExito ->
@@ -273,7 +271,6 @@ fun VeterinariaMainScreen(
                     totalCarrito = totalCarrito,
                     cantidadCarrito = cantidadCarrito,
                     cargando = cargando,
-                    mensajeCarga = mensajeCarga,
                     mensajeEstado = mensajeEstado,
                     esErrorMensaje = esErrorMensaje,
                     onSeleccionarCliente = { vm.seleccionarClienteParaPedido(it) },
@@ -291,7 +288,6 @@ fun VeterinariaMainScreen(
                 PedidosScreen(
                     pedidos = pedidos,
                     cargando = cargando,
-                    mensajeCarga = mensajeCarga,
                     mensajeEstado = mensajeEstado,
                     esErrorMensaje = esErrorMensaje,
                     onAvanzarEstado = { vm.avanzarEstadoPedido(it) },

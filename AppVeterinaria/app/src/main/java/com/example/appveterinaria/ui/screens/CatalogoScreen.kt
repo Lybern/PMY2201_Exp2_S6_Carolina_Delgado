@@ -62,7 +62,6 @@ import com.example.appveterinaria.data.model.Cliente
 import com.example.appveterinaria.data.model.Mascota
 import com.example.appveterinaria.data.model.Producto
 import com.example.appveterinaria.ui.components.AvisoEstadoAnimado
-import com.example.appveterinaria.ui.components.IndicadorProgresoCard
 import com.example.appveterinaria.ui.theme.AmberBrand
 import com.example.appveterinaria.ui.theme.AmberDeep
 import com.example.appveterinaria.ui.theme.BorderWarm
@@ -98,7 +97,6 @@ fun CatalogoScreen(
     totalCarrito: Double,
     cantidadCarrito: Int,
     cargando: Boolean,
-    mensajeCarga: String,
     mensajeEstado: String,
     esErrorMensaje: Boolean,
     onSeleccionarCliente: (String) -> Unit,

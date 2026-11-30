@@ -43,6 +43,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.appveterinaria.ui.navigation.Rutas
@@ -105,13 +106,17 @@ fun BarraSuperiorConMenu(
                             fontSize = 13.sp,
                             fontWeight = FontWeight.ExtraBold,
                             color = EmeraldTextDark,
-                            letterSpacing = 0.6.sp
+                            letterSpacing = 0.6.sp,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
                         )
                         Text(
                             text = Rutas.tituloParaRuta(rutaActual),
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Medium,
-                            color = StoneMuted
+                            color = StoneMuted,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
                         )
                     }
                 }

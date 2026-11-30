@@ -58,7 +58,6 @@ import androidx.compose.ui.unit.sp
 import com.example.appveterinaria.data.model.Cliente
 import com.example.appveterinaria.data.model.Mascota
 import com.example.appveterinaria.ui.components.AvisoEstadoAnimado
-import com.example.appveterinaria.ui.components.IndicadorProgresoCard
 import com.example.appveterinaria.ui.theme.AmberTextDark
 import com.example.appveterinaria.ui.theme.AppVeterinariaTheme
 import com.example.appveterinaria.ui.theme.BorderWarm
@@ -81,7 +80,6 @@ fun RegistroScreen(
     clientes: List<Cliente>,
     mascotas: List<Mascota>,
     cargando: Boolean,
-    mensajeCarga: String,
     mensajeEstado: String,
     esErrorMensaje: Boolean,
     onRegistrarNuevo: (
@@ -585,7 +583,6 @@ fun RegistroPreview() {
             clientes = emptyList(),
             mascotas = emptyList(),
             cargando = false,
-            mensajeCarga = "",
             mensajeEstado = "",
             esErrorMensaje = false,
             onRegistrarNuevo = { _, _, _, _, _, _, _, _, _, _ -> },

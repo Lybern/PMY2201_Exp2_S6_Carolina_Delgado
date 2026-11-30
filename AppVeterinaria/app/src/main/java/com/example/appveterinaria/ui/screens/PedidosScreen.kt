@@ -61,7 +61,6 @@ import androidx.compose.ui.unit.sp
 import com.example.appveterinaria.data.model.EstadoPedido
 import com.example.appveterinaria.data.model.Pedido
 import com.example.appveterinaria.ui.components.AvisoEstadoAnimado
-import com.example.appveterinaria.ui.components.IndicadorProgresoCard
 import com.example.appveterinaria.ui.theme.AmberBorder
 import com.example.appveterinaria.ui.theme.AmberSoftBg
 import com.example.appveterinaria.ui.theme.AmberTextDark
@@ -88,7 +87,6 @@ import com.example.appveterinaria.util.clp
 fun PedidosScreen(
     pedidos: List<Pedido>,
     cargando: Boolean,
-    mensajeCarga: String,
     mensajeEstado: String,
     esErrorMensaje: Boolean,
     onAvanzarEstado: (String) -> Unit,
