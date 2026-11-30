@@ -126,7 +126,7 @@ fun InicioScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     AnimacionVeterinariaLottie(
-                        modifier = Modifier.size(64.dp)
+                        modifier = Modifier.size(84.dp)
                     )
                     Spacer(modifier = Modifier.width(12.dp))
                     Column(modifier = Modifier.weight(1f)) {
