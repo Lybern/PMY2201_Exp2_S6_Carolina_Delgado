@@ -174,7 +174,7 @@ fun RegistroScreen(
                 color = StoneDark
             )
             Text(
-                text = "Registra un nuevo dueño o asocia nuevas mascotas a un cliente ya existente sin duplicar datos.",
+                text = "Registra un nuevo dueño o agrega una mascota adicional a un cliente ya registrado.",
                 fontSize = 12.sp,
                 color = StoneMuted
             )
@@ -295,7 +295,7 @@ fun RegistroScreen(
                             label = { Text("Contraseña (mín. 4 caracteres)") },
                             supportingText = {
                                 Text(
-                                    text = "Se protege con hash SHA-256 (no se almacena en texto plano).",
+                                    text = "Tu contraseña se guarda de forma segura.",
                                     fontSize = 10.sp,
                                     color = StoneMuted
                                 )
@@ -397,7 +397,7 @@ fun RegistroScreen(
 
                         if (clienteActual != null) {
                             Text(
-                                text = "Mascotas actuales de ${clienteActual.nombre}: $cantidadMascotasDueno. La nueva mascota se asociará sin duplicar al cliente.",
+                                text = "${clienteActual.nombre} tiene $cantidadMascotasDueno mascota(s) registrada(s). La nueva mascota se agregará a su ficha.",
                                 fontSize = 11.sp,
                                 color = EmeraldTextDark,
                                 fontWeight = FontWeight.Medium

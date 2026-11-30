@@ -104,7 +104,7 @@ class VeterinariaViewModel(
     fun cargarDatos() {
         viewModelScope.launch {
             _cargando.value = true
-            _mensajeCarga.value = "Cargando datos desde el módulo de datos..."
+            _mensajeCarga.value = "Cargando fichas de la clínica..."
             try {
                 repository.cargarDatosIniciales()
                 sincronizarDesdeRepositorio()
@@ -256,7 +256,7 @@ class VeterinariaViewModel(
                 val cantidadMascotasDueno = _mascotas.value.orEmpty().count { it.dueno.id == clienteId }
                 _esErrorMensaje.value = false
                 _mensajeEstado.value =
-                    "Mascota ${nuevaMascota.nombre} asociada a ${nuevaMascota.dueno.nombre} ($cantidadMascotasDueno mascotas registradas, sin duplicar dueño)."
+                    "Mascota ${nuevaMascota.nombre} agregada a ${nuevaMascota.dueno.nombre} (ahora tiene $cantidadMascotasDueno mascotas registradas)."
                 onExito()
             } catch (e: Exception) {
                 _esErrorMensaje.value = true

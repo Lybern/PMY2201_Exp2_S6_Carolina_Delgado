@@ -119,7 +119,7 @@ fun PedidosScreen(
                     color = StoneDark
                 )
                 Text(
-                    text = "Toca una tarjeta para desplegar el detalle o usa el menú contextual para avanzar etapas.",
+                    text = "Toca un pedido para ver su detalle o usa el menú (⋮) para actualizar su estado.",
                     fontSize = 12.sp,
                     color = StoneMuted
                 )
