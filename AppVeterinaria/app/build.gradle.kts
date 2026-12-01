@@ -37,7 +37,7 @@ android {
 }
 
 dependencies {
-    // Módulos internos del proyecto (modularización con Gradle)
+    // Módulos internos del proyecto
     implementation(project(":datos"))
     implementation(project(":core"))
 

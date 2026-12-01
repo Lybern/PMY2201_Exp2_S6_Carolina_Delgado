@@ -109,7 +109,7 @@ fun VeterinariaMainScreen(
 
     val snackbarHostState = remember { SnackbarHostState() }
 
-    // Muestra un Snackbar flotante cada vez que cambia mensajeEstado (apuntes de clase S6)
+    // Muestra un Snackbar flotante cada vez que cambia mensajeEstado
     LaunchedEffect(mensajeEstado) {
         if (mensajeEstado.isNotBlank()) {
             snackbarHostState.showSnackbar(

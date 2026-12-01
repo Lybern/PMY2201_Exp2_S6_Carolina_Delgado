@@ -11,9 +11,7 @@ import com.airbnb.lottie.compose.rememberLottieComposition
 import com.example.appveterinaria.R
 
 /**
- * Reproduce la animación Lottie JSON ubicada en res/raw/anim_veterinaria.json.
- * Si deseas cambiarla por cualquier animación gratuita descargada de LottieFiles,
- * solo reemplaza el archivo anim_veterinaria.json en res/raw/.
+ * Reproduce la animación vectorial Lottie desde res/raw/anim_veterinaria.json.
  */
 @Composable
 fun AnimacionVeterinariaLottie(

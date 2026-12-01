@@ -1,14 +1,14 @@
 # Informe de Implementación, Pruebas y Evidencias — Semana 6
 **Asignatura:** Desarrollo App Móviles I (PMY2201) — Experiencia de Aprendizaje 2  
-**Actividad Sumativa:** Avanzando hacia Android Studio (Forma B)  
+**Actividad:** Avanzando hacia Android Studio  
 **Estudiante:** Carolina Delgado  
 **Proyecto:** `AppVeterinaria` (Clínica Veterinaria en Kotlin + Jetpack Compose)
 
 ---
 
-## 1. Arquitectura Modular con Gradle (Mejora de Semana 5 + Semana 6)
+## 1. Arquitectura Modular con Gradle
 
-El proyecto fue estructurado en **3 módulos independientes** declarados en `settings.gradle.kts` (`:app`, `:datos` y `:core`) con dependencias configuradas mediante `implementation(project(":..."))`:
+El proyecto está organizado en **3 módulos independientes** declarados en `settings.gradle.kts` (`:app`, `:datos` y `:core`) con dependencias gestionadas mediante `implementation(project(":..."))`:
 
 ```text
 AppVeterinaria/
@@ -16,7 +16,7 @@ AppVeterinaria/
 ├── core/                      # Módulo librería (com.android.library)
 │   ├── Validaciones.kt        # Validación de correo, teléfono, contraseña y mascota
 │   ├── Formato.kt             # Formato moneda chilena (.clp())
-│   ├── Seguridad.kt           # Hash SHA-256 + salt (sin contraseñas en texto plano)
+│   ├── Seguridad.kt           # Hash SHA-256 con salt aleatorio para contraseñas
 │   └── src/test/              # ValidacionesTest, FormatoYSeguridadTest
 ├── datos/                     # Módulo librería (depende de :core)
 │   ├── model/                 # Cliente, Mascota, Consulta, Producto, Pedido (EstadoPedido)
@@ -33,33 +33,33 @@ AppVeterinaria/
 
 ---
 
-## 2. Funcionalidades Implementadas (Criterios 1 a 4)
+## 2. Funcionalidades Implementadas
 
-1. **Animaciones Fade In/Out con `AnimatedVisibility` (20 pts)**:
+1. **Animaciones Fade In/Out con `AnimatedVisibility`**:
    - Animación de entrada **Fade In + desplazamiento vertical** al iniciar `InicioScreen` mediante `LaunchedEffect(Unit)` + `AnimatedVisibility`.
    - Transiciones **Fade In / Fade Out** entre pantallas en `NavHost` (`enterTransition`, `exitTransition`, `popEnterTransition`, `popExitTransition`).
-   - Tarjetas expandibles con `AnimatedVisibility(fadeIn + expandVertically / fadeOut + shrinkVertically)` en `PedidosScreen` para mostrar el desglose de productos, subtotal, IVA (19%) y total.
-   - Transiciones suaves con `Crossfade` al cambiar pestañas internas y filtros de categoría/estado, además de animación vectorial **Lottie JSON** (`lottie-compose`, `res/raw/anim_veterinaria.json`) en la pantalla principal.
-2. **Menú interactivo con `DropdownMenu` (20 pts)**:
-   - Menú desplegable `DropdownMenu` accesible mediante botón `☰` en la barra superior (`TopAppBar`) con `DropdownMenuItem` e íconos vectoriales de Material (`Home`, `Person`, `ShoppingCart`, `List`, `Refresh`, `Check`) para navegar a **Inicio, Gestión de Clientes, Productos y Servicios, Gestión de Pedidos y Generar Resumen**.
-   - Menú contextual `DropdownMenu` (`⋮`) por cada tarjeta en `PedidosScreen` y selectores `ExposedDropdownMenuBox` en Clientes y Productos.
-3. **Notificaciones de progreso con `Progress Indicator` (20 pts)**:
-   - Indicador global animado (`IndicadorProgresoCard`) con `CircularProgressIndicator`, `LinearProgressIndicator` y mensajes contextuales dinámicos controlados con `LiveData` (`cargando`, `mensajeCarga`) más el mensaje *"Espera un momento por favor. Agradecemos su paciencia."*.
-   - `LinearProgressIndicator` determinado animado (`animateFloatAsState`) en `PedidosScreen` para visualizar el avance de etapas (`1. Registrado → 2. En preparación → 3. Completado`).
+   - Tarjetas expandibles con `AnimatedVisibility(fadeIn + expandVertically / fadeOut + shrinkVertically)` en `PedidosScreen` para desplegar el detalle de servicios, subtotal, IVA (19%) y total.
+   - Transiciones suaves con `Crossfade` al cambiar pestañas y filtros, junto con animación vectorial **Lottie JSON** (`lottie-compose`, `res/raw/anim_veterinaria.json`) en el panel principal.
+2. **Menú interactivo con `DropdownMenu`**:
+   - Menú desplegable `DropdownMenu` accesible mediante el botón `☰` en la barra superior (`TopAppBar`) con `DropdownMenuItem` e íconos vectoriales de Material (`Home`, `Person`, `ShoppingCart`, `List`, `Refresh`, `Check`) para navegar a **Inicio, Gestión de Clientes, Productos y Servicios, Gestión de Pedidos y Generar Resumen**.
+   - Menú contextual `DropdownMenu` (`⋮`) por cada pedido en `PedidosScreen` y selectores `ExposedDropdownMenuBox` en Clientes y Productos.
+3. **Notificaciones de progreso con `Progress Indicator`**:
+   - Indicador global animado (`IndicadorProgresoCard`) con `CircularProgressIndicator`, `LinearProgressIndicator` y mensajes contextuales dinámicos controlados con `LiveData` (`cargando`, `mensajeCarga`).
+   - `LinearProgressIndicator` determinado animado (`animateFloatAsState`) en `PedidosScreen` para mostrar el avance de etapas (`1. Registrado → 2. En preparación → 3. Completado`).
    - `SnackbarHost` + `showSnackbar` en `Scaffold` para retroalimentación inmediata.
-4. **Integración cohesiva y mejoras de retroalimentación S5 (20 pts)**:
-   - Registro de múltiples mascotas para un dueño existente sin duplicar cliente.
-   - Selección explícita de Cliente y Mascota antes de confirmar un pedido.
-   - Operaciones centralizadas en `VeterinariaRepository`, manejo de errores con `try-catch-finally` en todas las corrutinas y almacenamiento seguro de contraseñas con **SHA-256 + salt**.
+4. **Integración y arquitectura de negocio**:
+   - Registro de múltiples mascotas para un dueño existente sin duplicar los datos del cliente.
+   - Selección explícita de Cliente y Mascota antes de confirmar cada pedido.
+   - Operaciones centralizadas en `VeterinariaRepository`, manejo de excepciones `try-catch-finally` en todas las operaciones asíncronas y almacenamiento seguro de contraseñas con **SHA-256 + salt**.
 
 ---
 
-## 3. Resultados de Pruebas y Ajustes Realizados (Criterio 5)
+## 3. Resultados de Pruebas y Ajustes Realizados
 
 ### A. Pruebas Unitarias (JUnit — Gradle)
 Ejecución mediante `.\gradlew.bat testDebugUnitTest`:
 - `:core:testDebugUnitTest` — **APROBADO** (`ValidacionesTest`, `FormatoYSeguridadTest`: correos, teléfonos, rangos de edad, formato `.clp()`, verificación y salt de hash SHA-256).
-- `:datos:testDebugUnitTest` — **APROBADO** (`PedidoCalculosTest`, `VeterinariaRepositoryTest`: subtotal, IVA 19%, total, avance de etapas, registro con hash, rechazo de correo duplicado, múltiples mascotas sin duplicar dueño, asignación explícita de cliente y mascota en pedido).
+- `:datos:testDebugUnitTest` — **APROBADO** (`PedidoCalculosTest`, `VeterinariaRepositoryTest`: subtotal, IVA 19%, total, avance de etapas, registro con hash, rechazo de correo duplicado, múltiples mascotas sin duplicar dueño y asignación explícita de cliente y mascota en pedido).
 - `:app:testDebugUnitTest` — **APROBADO** (`ExampleUnitTest`).
 - **Resultado global**: `BUILD SUCCESSFUL` (67 tareas ejecutadas, 0 fallos).
 
@@ -77,10 +77,10 @@ Ejecución mediante `.\gradlew.bat testDebugUnitTest`:
 | Responsividad y conservación de estado al rotar | Pixel 5 Horizontal — Inicio | Aprobado (sin recortes ni pérdida de estado) | `evidencias/08_Prueba_Responsiva_Horizontal.png` |
 
 ### C. Ajustes realizados a partir de las pruebas
-1. **Visibilidad y duración del indicador de progreso**: inicialmente el indicador vivía dentro del scroll de cada pantalla y duraba 1 segundo; se elevó como componente fijo bajo la `TopAppBar` en `VeterinariaMainScreen`, se ajustó el tiempo simulado a 2–2,5 s y se conservó el último mensaje durante el *Fade Out* para evitar parpadeos.
-2. **Lenguaje natural orientado a usuario final**: se reemplazaron mensajes técnicos por textos cercanos de clínica veterinaria (*"Cargando fichas de la clínica..."*, *"Espera un momento por favor. Agradecemos su paciencia."*).
-3. **Corrección de renderizado Lottie y responsividad de `TopAppBar`**: se validó el recurso vectorial en `res/raw/anim_veterinaria.json`, se ajustó a `84.dp` y se agregó `maxLines = 1` con `TextOverflow.Ellipsis` en la barra superior para evitar saltos de línea en pantallas estrechas.
-4. **Compatibilidad en Windows con rutas con tildes**: se incorporó `android.overridePathCheck=true` en `gradle.properties` y se validaron las pruebas unitarias en ruta limpia (`AndroidStudioProjects`).
+1. **Visibilidad y duración del indicador de progreso**: se ubicó como componente global fijo bajo la `TopAppBar` en `VeterinariaMainScreen`, se ajustó la duración simulada de carga (2 a 2,5 s) y se conservó el último mensaje durante el *Fade Out* para evitar parpadeos al cerrar.
+2. **Claridad de textos en la interfaz**: se ajustaron todos los mensajes visibles a lenguaje natural orientado al usuario de la clínica veterinaria.
+3. **Animación Lottie y responsividad de `TopAppBar`**: se validó el recurso vectorial en `res/raw/anim_veterinaria.json`, se ajustó a `84.dp` y se configuró `maxLines = 1` con `TextOverflow.Ellipsis` en la barra superior.
+4. **Compatibilidad en Windows**: se configuró `android.overridePathCheck=true` en `gradle.properties` y se validaron las pruebas unitarias en entorno limpio.
 
 ---
 
