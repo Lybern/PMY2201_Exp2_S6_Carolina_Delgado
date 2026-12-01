@@ -261,21 +261,13 @@ private fun PedidoExpandibleCard(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = "Pedido #${pedido.id.take(6).uppercase()}",
-                            fontSize = 16.sp,
-                            fontWeight = FontWeight.ExtraBold,
-                            color = StoneDark
-                        )
-                        Text(
-                            text = "Cliente: ${pedido.cliente.nombre}" +
-                                (pedido.mascota?.let { " · Mascota: ${it.nombre}" } ?: ""),
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = EmeraldTextDark
-                        )
-                    }
+                    Text(
+                        text = "Pedido #${pedido.id.take(6).uppercase()}",
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.ExtraBold,
+                        color = StoneDark,
+                        modifier = Modifier.weight(1f)
+                    )
 
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Box(
@@ -359,6 +351,14 @@ private fun PedidoExpandibleCard(
                         }
                     }
                 }
+
+                Text(
+                    text = "Cliente: ${pedido.cliente.nombre}" +
+                        (pedido.mascota?.let { " · Mascota: ${it.nombre}" } ?: ""),
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = EmeraldTextDark
+                )
 
                 Spacer(modifier = Modifier.height(10.dp))
 

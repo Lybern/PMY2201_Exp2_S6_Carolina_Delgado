@@ -94,7 +94,8 @@ fun BarraSuperiorConMenu(
                     Box(
                         modifier = Modifier
                             .size(38.dp)
-                            .background(EmeraldBrand, RoundedCornerShape(12.dp)),
+                            .background(EmeraldMintBg, RoundedCornerShape(12.dp))
+                            .border(1.5.dp, EmeraldBrand, RoundedCornerShape(12.dp)),
                         contentAlignment = Alignment.Center
                     ) {
                         Text(text = "🐾", fontSize = 18.sp)

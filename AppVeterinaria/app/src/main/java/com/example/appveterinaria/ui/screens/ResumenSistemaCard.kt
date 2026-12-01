@@ -277,7 +277,8 @@ fun ResumenSistemaCard(
                         Box(
                             modifier = Modifier
                                 .size(34.dp)
-                                .background(EmeraldBrand, CircleShape),
+                                .background(SurfaceWhite, CircleShape)
+                                .border(1.5.dp, EmeraldBrand, CircleShape),
                             contentAlignment = Alignment.Center
                         ) {
                             Text(text = "🐾", fontSize = 16.sp)
