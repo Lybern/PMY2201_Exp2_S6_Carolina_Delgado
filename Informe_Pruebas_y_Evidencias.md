@@ -61,7 +61,7 @@ Ejecución mediante `.\gradlew.bat testDebugUnitTest`:
 - `:core:testDebugUnitTest` — **APROBADO** (`ValidacionesTest`, `FormatoYSeguridadTest`: correos, teléfonos, rangos de edad, formato `.clp()`, verificación y salt de hash SHA-256).
 - `:datos:testDebugUnitTest` — **APROBADO** (`PedidoCalculosTest`, `VeterinariaRepositoryTest`: subtotal, IVA 19%, total, avance de etapas, registro con hash, rechazo de correo duplicado, múltiples mascotas sin duplicar dueño y asignación explícita de cliente y mascota en pedido).
 - `:app:testDebugUnitTest` — **APROBADO** (`ExampleUnitTest`).
-- **Resultado global**: `BUILD SUCCESSFUL` (67 tareas ejecutadas, 0 fallos).
+- **Resultado global**: `BUILD SUCCESSFUL` (67 tareas ejecutadas, 0 fallos — evidencia en `evidencias/09_Estructura_Modulos_y_Tests.jpg`).
 
 ### B. Pruebas Funcionales en Emulador (Pixel 5 — Android 15 / API 35)
 
@@ -93,3 +93,4 @@ Ejecución mediante `.\gradlew.bat testDebugUnitTest`:
 - `06_Pedidos_AnimatedVisibility_Expandido.png` — Gestión de pedidos con detalle expandido vía `AnimatedVisibility` y progreso determinado por etapas.
 - `07_Pedidos_Menu_Contextual.png` — Menú `DropdownMenu` contextual por fila en pedidos.
 - `08_Prueba_Responsiva_Horizontal.png` — Validación de responsividad en orientación horizontal.
+- `09_Estructura_Modulos_y_Tests.jpg` — Entorno Android Studio mostrando los 3 módulos Gradle (`app`, `core`, `datos`), las pruebas unitarias aprobadas (`BUILD SUCCESSFUL`, 67 tareas ejecutadas) y el emulador Pixel 5 (API 35) ejecutando la app con múltiples mascotas por cliente.
